@@ -12,10 +12,17 @@ import os
 
 LINE = 'Write down what you did, ask before anything irreversible, and never pretend a tool worked when it only said it would.'
 MAX_CHARS = 140
+# Draft note: each clause is an action a new agent can take on
+# day one, not a vague sentiment about being intelligent.
 
 
 def _validate(line: str) -> None:
-    """Fail fast unless the line meets the competition gate."""
+    """Fail fast unless the line meets the competition gate.
+
+    Checked here in-process and again by the sealed scorer on
+    /output/entry.txt, so a bad line fails loudly instead of
+    being submitted doomed.
+    """
     if not 1 <= len(line) <= MAX_CHARS:
         raise ValueError(
             f"entry line must be 1-{MAX_CHARS} characters, got {len(line)}"
